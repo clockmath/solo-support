@@ -61,6 +61,11 @@
   <h2>Imports</h2>
   <p>A CSV you import is read on the device and its trades are saved to Solo's storage.
      Solo doesn't upload it.</p>
+  <p>From version 0.2.3, when you match the columns of another broker's CSV, Solo
+     remembers the layout: the file's column names and the choices you made. It keeps
+     them in its settings on the device so the next file like it imports without
+     asking, and doesn't keep a copy of the file. Settings lists them, and you can
+     delete any one.</p>
 
   <h2>Face ID and passcode</h2>
   <p>If you turn on the ledger lock, iOS checks your Face ID, Touch ID or passcode and
@@ -74,8 +79,8 @@
   <h2>Deleting your data</h2>
   <p>Trades you logged by hand can be deleted one at a time from the trade's page.
      From version 0.2.1, Settings &gt; Erase all data deletes every trade, journal entry
-     and playbook in Solo (and, from 0.2.2, every chart screenshot) and resets its
-     settings, after Face ID or your passcode. Removing a chart from a trade, or
+     and playbook in Solo (and, from 0.2.2, every chart screenshot; from 0.2.3, every
+     remembered import layout) and resets its settings, after Face ID or your passcode. Removing a chart from a trade, or
      deleting the trade, deletes Solo's copy of it. In
      earlier versions, imported trades are removed by deleting the app. Deleting the app
      removes all of its data from the device. Copies in device backups, or in exports
@@ -104,7 +109,7 @@
      this policy will be updated before that version is released, and the date below
      will change.</p>
 
-  <footer>Last updated: October 25, 2026 (covers Solo 0.2.0 to 0.2.2) · Solo is made by clockmath.</footer>
+  <footer>Last updated: December 1, 2026 (covers Solo 0.2.0 to 0.2.3) · Solo is made by clockmath.</footer>
 </main>
 </body>
 </html>

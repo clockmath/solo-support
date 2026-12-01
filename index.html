@@ -44,13 +44,37 @@
   </div>
   <div class="card">
     <p><strong>Which broker exports can I import?</strong><br>
-    Wealthsimple activity exports (<span class="mono">activities-export*.csv</span>);
-    Solo reads the option trades in them. Rows already imported are skipped.
+    Wealthsimple activity exports (<span class="mono">activities-export*.csv</span>)
+    import directly. From version 0.2.3, so can a CSV from your broker, once you match
+    its columns. Either way, Solo reads the option trades in the file; stock and cash
+    rows are skipped, and rows already imported aren't added again.
     From version 0.2.1, if a trade you logged by hand matches an imported fill (same
     contract, side, day and number of contracts), Solo keeps one copy: your entry, with
     the broker's price and fees, and your journal. In 0.2.0, a trade both logged by hand
     and imported is counted twice; 0.2.1 offers to merge these. Solo is not affiliated
     with Wealthsimple.</p>
+  </div>
+  <div class="card">
+    <p><strong>How do I import another broker's CSV?</strong><br>
+    From version 0.2.3. Export your activity or trade history as a CSV, then choose it
+    in Settings &gt; Import or restore. If Solo doesn't know the layout, it shows the
+    file's first rows and asks which column holds the trade date, the option contract,
+    the quantity and the price (and the fees and currency, if you want them read), what
+    each word in the action column means, such as "Buy to Open", and whether a price
+    like 1.20 is the quoted premium ($120 a contract) or dollars per contract. It shows
+    what your choices read, including one trade's cost and P/L, before anything is
+    saved. Solo remembers the layout, so the next file with the same columns imports
+    without asking; Settings lists the layouts it remembers, and deleting one means
+    you're asked again.</p>
+    <p>The contract can be one option-symbol column (like
+    <span class="mono">SPY 260320C00600000</span>) or four columns: ticker, expiry,
+    strike, and call or put. A symbol written out in words isn't read; use the four
+    columns if your file has them.</p>
+    <p>If you matched something wrongly, fix it and import the same file again: the
+    trades it reads are updated rather than added twice, and their journals stay with
+    them. A row the corrected choices can't read stays as it was, and the sheet says how
+    many. If your broker's file won't read, email us its column names (not your trades)
+    at <a href="mailto:hello@clockmath.com">hello@clockmath.com</a>.</p>
   </div>
   <div class="card">
     <p><strong>Is Solo financial advice?</strong><br>
